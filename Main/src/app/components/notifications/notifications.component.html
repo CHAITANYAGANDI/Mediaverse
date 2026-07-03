@@ -1,0 +1,43 @@
+<div class="notifications-container">
+    <h1 class="notifications-title">Notifications</h1>
+  
+    <ng-container *ngIf="notifications.length === 0">
+      <p class="no-notifications">No new notifications.</p>
+    </ng-container>
+  
+    <ul class="notifications-list" *ngIf="notifications.length > 0">
+      <li
+        *ngFor="let item of notifications"
+        class="notification-item"
+        (click)="handleClick(item)"
+      >
+        <img
+          *ngIf="item.Poster"
+          [src]="item.Poster"
+          [alt]="item.title || item.Title"
+          class="notification-poster"
+        />
+        <div class="notification-content">
+          <div class="notification-heading">
+            {{ item.request_status?.toLowerCase() === 'approved'
+              ? 'Now Available'
+              : 'Declined' }}
+          </div>
+          <div class="notification-title">{{ item.title || item.Title }}</div>
+          <div class="notification-subtext">
+            {{
+              item.request_status?.toLowerCase() === 'approved'
+                ? 'Tune in for a new ' +
+                  (item.media_type === 'tvshow' ? 'episode' : 'movie') +
+                  '.'
+                : 'This movie got declined which you added before.'
+            }}
+          </div>
+          <div class="notification-time">
+            {{ item.createdAt ? timeAgo(item.createdAt) : 'N/A' }}
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  

@@ -1,0 +1,95 @@
+<div class="comments-container">
+    <div class="comments-header">
+      <span class="comments-count">
+        {{ comments.length > 0 ? comments.length + ' Reviews' : 'Reviews' }}
+      </span>
+    </div>
+  
+    <div class="rating-and-input">
+      <div class="rating-row">
+        <h3 class="rating-label">Your Rating</h3>
+        <div class="rating-stars">
+          <span *ngFor="let star of [1, 2, 3, 4, 5]"
+                class="star-icon {{ star <= newCommentRating ? 'filled' : '' }}"
+                (click)="setNewCommentRating(star)">
+            ★
+          </span>
+        </div>
+        <span *ngIf="newCommentRating > 0" class="rating-count">
+          <span class="rating-left">{{ newCommentRating }}</span>
+          <span class="slash">/</span>
+          <span class="rating-right">5</span>
+        </span>
+      </div>
+  
+      <div class="comment-input-row">
+        <textarea
+          class="comment-input"
+          placeholder="Write a review..."
+          [(ngModel)]="newComment"
+          (focus)="isInputFocused = true">
+        </textarea>
+        <div *ngIf="isInputFocused" class="main-comment-buttons">
+          <button class="comment-cancel-btn" (click)="resetNewCommentState()">
+            Cancel
+          </button>
+          <button class="comment-submit-btn" (click)="handleAddComment()">
+            Submit
+          </button>
+        </div>
+      </div>
+    </div>
+  
+    <div class="comment-list">
+      <div *ngFor="let c of comments" class="comment-item">
+        <p class="comment-author">
+          {{ c.author }} <span class="comment-date">{{ c.date }}</span>
+        </p>
+        <p class="comment-text">{{ c.text }}</p>
+  
+        <div *ngIf="c.rating > 0" class="comment-rating">
+           <span *ngFor="let i of getStarsArray(c.rating)" class="star-icon filled">★</span>
+           <span *ngFor="let i of getStarsArray(5 - c.rating)" class="star-icon">★</span>
+  
+          <span class="rating-out-of">
+            <span class="rating-left">{{ c.rating }}</span>
+            <span class="slash">/</span>
+            <span class="rating-right">5</span>
+          </span>
+        </div>
+  
+        <button class="reply-btn" (click)="handleOpenReply(c.id)">
+          Reply
+        </button>
+  
+        <div *ngIf="activeReply.commentId === c.id" class="reply-input-container">
+          <textarea
+            class="reply-input"
+            placeholder="Write a reply..."
+            [(ngModel)]="activeReply.text">
+          </textarea>
+          <div class="reply-buttons">
+            <button class="reply-cancel-btn" (click)="handleCancelReply()">
+              Cancel
+            </button>
+            <button class="reply-submit-btn" (click)="handleSubmitReply(c.id)">
+              Reply
+            </button>
+          </div>
+        </div>
+  
+        <div *ngIf="c.replies && c.replies.length > 0" class="replies-list">
+          <div *ngFor="let rep of c.replies" class="reply-item">
+            <p class="reply-author">
+              {{ rep.author }} <span class="reply-date">{{ rep.date }}</span>
+            </p>
+            <p class="reply-text">{{ rep.text }}</p>
+          </div>
+        </div>
+      </div>
+  
+      <div *ngIf="!comments || comments.length === 0" class="no-comments">
+         Be the first to leave a review!
+       </div>
+    </div>
+  </div>

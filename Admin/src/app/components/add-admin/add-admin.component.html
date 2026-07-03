@@ -1,0 +1,53 @@
+<div class="add-admin-container">
+    <h1 class="add-admin-title">Add Admin</h1>
+    <div *ngIf="error" class="add-admin-error">{{ error }}</div>
+  
+    <form class="add-admin-form" (ngSubmit)="handleSubmit()">
+      <div class="form-group">
+        <label for="name">Name</label>
+        <input
+          id="name"
+          name="name"
+          type="text"
+          [(ngModel)]="formData.name"
+          placeholder="Full Name"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="user_name">User Name</label>
+        <input
+          id="user_name"
+          name="user_name"
+          type="text"
+          [(ngModel)]="formData.user_name"
+          placeholder="Preferred username"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          [(ngModel)]="formData.email"
+          placeholder="admin@example.com"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          [(ngModel)]="formData.password"
+          placeholder="Choose a secure password"
+        />
+      </div>
+  
+      <button type="submit" class="add-admin-btn">Add Admin</button>
+    </form>
+  </div>
+  

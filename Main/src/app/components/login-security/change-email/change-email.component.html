@@ -1,0 +1,33 @@
+<div class="change-email-container">
+    <ng-container *ngIf="loading">
+      Loading user data...
+    </ng-container>
+  
+    <ng-container *ngIf="!loading && error">
+      {{ error }}
+    </ng-container>
+  
+    <ng-container *ngIf="!loading && !error">
+      <h1 class="change-email-title">Change your email address</h1>
+      <p class="change-email-subtitle">
+        Current email address: <strong>{{ currentEmail || 'None' }}</strong>
+      </p>
+  
+      <form class="change-email-form" (ngSubmit)="handleSaveChanges()">
+        <div class="form-group">
+          <label>New email address:</label>
+          <input
+            type="email"
+            [(ngModel)]="newEmail"
+            name="newEmail"
+            required
+          />
+        </div>
+  
+        <button type="submit" class="save-changes-btn">
+          Continue
+        </button>
+      </form>
+    </ng-container>
+  </div>
+  

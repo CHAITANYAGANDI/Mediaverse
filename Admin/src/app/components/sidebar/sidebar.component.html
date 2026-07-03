@@ -1,0 +1,72 @@
+<div class="sidebar">
+    <ul class="sidebar-nav">
+      <!-- Dashboard Link -->
+      <li>
+        <a
+          routerLink="/dashboard"
+          routerLinkActive="active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          (click)="verifyToken()"
+          class="sidebar-nav-link big-menu-item"
+        >
+          <span class="nav-icon">
+            <fa-icon [icon]="faTachometerAlt" class="icon-svg"></fa-icon>
+          </span>
+          <span>Dashboard</span>
+        </a>
+      </li>
+  
+      <li class="nav-heading"><span>Mediaverse Management</span></li>
+  
+      <!-- Content Management dropdown -->
+      <li class="nav-item dropdown">
+        <button
+          class="dropdown-btn big-menu-item"
+          [class.active]="contentOpen"
+          (click)="toggleContentMenu()"
+        >
+          <span class="nav-icon">
+            <fa-icon [icon]="faFilm" class="icon-svg"></fa-icon>
+          </span>
+          <span [class.active-text]="contentOpen">Content Management</span>
+          <span class="dropdown-caret" [class.rotate]="contentOpen">
+            <fa-icon [icon]="faChevronRight" class="caret-icon"></fa-icon>
+          </span>
+        </button>
+  
+        <ul *ngIf="contentOpen" class="dropdown-menu">
+          <li><a routerLink="/content-management/add" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● Add Movie / TV Show</a></li>
+          <li><a routerLink="/content-management/edit" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● Edit Movie / TV Show</a></li>
+          <li><a routerLink="/content-management/delete" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● Delete Movie / TV Show</a></li>
+          <li><a routerLink="/content-management/review" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● Review Moderation</a></li>
+          <li><a routerLink="/content-management/user-requested" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● User Requested Media</a></li>
+        </ul>
+      </li>
+  
+      <!-- User Management dropdown -->
+      <li class="nav-item dropdown">
+        <button
+          class="dropdown-btn big-menu-item"
+          [class.active]="userOpen"
+          (click)="toggleUserMenu()"
+        >
+          <span class="nav-icon">
+            <fa-icon [icon]="faUsers" class="icon-svg"></fa-icon>
+          </span>
+          <span [class.active-text]="userOpen">User Management</span>
+          <span class="dropdown-caret" [class.rotate]="userOpen">
+            <fa-icon [icon]="faChevronRight" class="caret-icon"></fa-icon>
+          </span>
+        </button>
+  
+        <ul *ngIf="userOpen" class="dropdown-menu">
+          <li><a routerLink="/user-management/add-admin" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● Add Admin</a></li>
+          <li><a routerLink="/user-management/view" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● View Users</a></li>
+          <li><a routerLink="/user-management/edit" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● Edit Users</a></li>
+          <li><a routerLink="/user-management/delete" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● Delete Users</a></li>
+          <li><a routerLink="/user-management/roles" (click)="verifyToken()" routerLinkActive="active" class="sidebar-sub-link">● Change User Roles</a></li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+  

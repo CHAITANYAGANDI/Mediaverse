@@ -1,0 +1,84 @@
+<div class="edit-users-container">
+    <h1 class="edit-users-title">Edit Users</h1>
+  
+    <div *ngIf="isLoading" class="loading-users">
+      <p>Loading users...</p>
+    </div>
+    <div *ngIf="error" class="error-message">{{ error }}</div>
+  
+    <div *ngIf="!isLoading && !error" class="table-container">
+      <div class="table-scroll">
+        <table class="edit-users-table">
+          <thead>
+            <tr>
+              <th>Name</th><th>Email</th><th>Username</th><th>Bio</th>
+              <th>Gender</th><th>DOB</th><th>Country</th><th>Role</th>
+              <th>Joined On</th><th>Edit</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.user_name }}</td>
+              <td class="bio-cell">{{ user.bio }}</td>
+              <td>{{ user.gender }}</td>
+              <td>{{ user.dob }}</td>
+              <td>{{ user.country }}</td>
+              <td>
+                <span class="role-badge {{ user.isAdmin ? 'admin-badge' : 'user-badge' }}">
+                  {{ user.isAdmin ? 'Admin' : 'User' }}
+                </span>
+              </td>
+              <td>{{ user.createdAt | date:'mediumDate' }}</td>
+              <td>
+                <button class="edit-user-btn" (click)="openEditModal(user)">Edit</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">Total Users: {{ users.length }}</div>
+    </div>
+  
+    <!-- Edit Modal -->
+    <div *ngIf="showModal && editingUser" class="edit-modal-overlay" (click)="closeModal()">
+      <div class="edit-modal-content" (click)="$event.stopPropagation()">
+        <h2>Edit User</h2>
+        <form class="edit-modal-form" (ngSubmit)="handleSave()">
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input id="name" name="name" [(ngModel)]="editingUser.name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" name="email" [(ngModel)]="editingUser.email" required />
+          </div>
+          <div class="form-group">
+            <label for="user_name">Username</label>
+            <input id="user_name" name="user_name" [(ngModel)]="editingUser.user_name" />
+          </div>
+          <div class="form-group">
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio" [(ngModel)]="editingUser.bio"></textarea>
+          </div>
+          <div class="form-group">
+            <label for="gender">Gender</label>
+            <input id="gender" name="gender" [(ngModel)]="editingUser.gender" />
+          </div>
+          <div class="form-group">
+            <label for="dob">DOB</label>
+            <input id="dob" name="dob" [(ngModel)]="editingUser.dob" />
+          </div>
+          <div class="form-group">
+            <label for="country">Country</label>
+            <input id="country" name="country" [(ngModel)]="editingUser.country" />
+          </div>
+          <div class="edit-modal-buttons">
+            <button type="button" class="cancel-edit-btn" (click)="closeModal()">Cancel</button>
+            <button type="submit" class="save-edit-btn">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,32 @@
+<div class="admin-login-container">
+  <div class="admin-login-box">
+    <div class="admin-login-header">
+      <fa-icon [icon]="faFilm" class="admin-login-icon"></fa-icon>
+      <h1 class="admin-login-title">Admin Console</h1>
+    </div>
+
+    <form (ngSubmit)="handleLogin()">
+      <label class="admin-login-label">Email</label>
+      <input
+        type="text"
+        class="admin-login-input"
+        [(ngModel)]="email"
+        name="email"
+        required
+      />
+
+      <label class="admin-login-label">Password</label>
+      <input
+        type="password"
+        class="admin-login-input"
+        [(ngModel)]="password"
+        name="password"
+        required
+      />
+
+      <button type="submit" class="admin-login-button">
+        Sign in
+      </button>
+    </form>
+  </div>
+</div>

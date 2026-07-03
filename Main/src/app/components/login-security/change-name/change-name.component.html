@@ -1,0 +1,38 @@
+<div class="change-name-container">
+    <ng-container *ngIf="loading">
+      Loading user data…
+    </ng-container>
+  
+    <ng-container *ngIf="!loading && error">
+      {{ error }}
+    </ng-container>
+  
+    <ng-container *ngIf="!loading && !error">
+      <h1 class="change-name-title">Change your name</h1>
+      <p class="change-name-subtitle">
+        If you want to change the name associated with your account, you may do so below.
+      </p>
+  
+      <form class="change-name-form" (ngSubmit)="handleSaveChanges()">
+        <div class="form-group">
+          <label>Current name:</label>
+          <input type="text" [value]="currentName" disabled />
+        </div>
+  
+        <div class="form-group">
+          <label>New name:</label>
+          <input
+            type="text"
+            [(ngModel)]="newName"
+            name="newName"
+            required
+          />
+        </div>
+  
+        <button type="submit" class="save-changes-btn">
+          Save Changes
+        </button>
+      </form>
+    </ng-container>
+  </div>
+  

@@ -1,0 +1,63 @@
+<div class="watch-history-container">
+  <h1 class="watch-history-title">Your Watch History</h1>
+
+  <div *ngIf="loading">Loading your watch history…</div>
+
+  <div *ngIf="!loading && groupedHistory.length === 0" class="no-history">
+    No watch history found.
+  </div>
+
+  <ng-container *ngIf="!loading && groupedHistory.length > 0">
+    <div *ngFor="let grp of groupedHistory" class="watch-history-date-group">
+      <h2 class="watch-history-date">{{ grp.date }}</h2>
+      <div class="watch-history-items">
+        <div *ngFor="let it of grp.items" class="watch-history-item">
+          <button class="remove-history-item-btn" (click)="remove(it.id)">
+            <fa-icon [icon]="faTimes" class="remove-icon"></fa-icon>
+          </button>
+          <img
+            [src]="it.poster"
+            alt="{{ it.title }}"
+            class="history-item-poster"
+          />
+          <div class="history-item-details">
+            <div class="history-item-header">
+              <h3
+                (click)="goTo(it)"
+                class="history-item-title clickable-title"
+              >
+                {{ it.title }}
+              </h3>
+              <span *ngIf="it.year" class="history-item-year">
+                {{ it.year }}
+              </span>
+              <span
+                *ngIf="it.type?.toLowerCase()!=='movie'"
+                class="history-item-type"
+              >
+                {{ it.type }}
+              </span>
+            </div>
+            <div *ngIf="it.imdbRating" class="history-item-imdb">
+              <span class="imdb-label">IMDb:</span>
+              <span class="imdb-value">{{ it.imdbRating }}</span>
+            </div>
+            <p *ngIf="it.plot" class="history-item-plot">
+              {{ firstSentence(it.plot) }}
+            </p>
+            <div class="history-item-credits">
+              <p *ngIf="it.director" class="history-item-director">
+                <span class="director-label">Director:</span>
+                <span class="director-value">{{ it.director }}</span>
+              </p>
+              <p *ngIf="it.actors" class="history-item-stars">
+                <span class="stars-label">Stars:</span>
+                <span class="stars-value">{{ it.actors }}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </ng-container>
+</div>

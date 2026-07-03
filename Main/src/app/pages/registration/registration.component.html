@@ -1,0 +1,62 @@
+<div class="registration-container">
+    <div class="registration-box">
+      <div class="registration-header">
+        <fa-icon [icon]="faFilm" class="registration-icon"></fa-icon>
+        <h1 class="registration-title">Mediaverse</h1>
+      </div>
+  
+      <h2 class="create-account-heading">Create Account</h2>
+  
+      <form (ngSubmit)="handleRegister()">
+        <label class="registration-label">Your name</label>
+        <input
+          name="name"
+          type="text"
+          class="registration-input"
+          placeholder="First and last name"
+          [(ngModel)]="name"
+          required
+        />
+  
+        <label class="registration-label">Email</label>
+        <input
+          name="email"
+          type="email"
+          class="registration-input"
+          placeholder="you@example.com"
+          [(ngModel)]="email"
+          required
+        />
+  
+        <label class="registration-label">Password</label>
+        <input
+          name="password"
+          type="password"
+          class="registration-input"
+          placeholder="at least 8 characters"
+          [(ngModel)]="password"
+          required
+        />
+        <p class="password-note">Passwords must be at least 8 characters.</p>
+  
+        <label class="registration-label">Re-enter password</label>
+        <input
+          name="confirmPassword"
+          type="password"
+          class="registration-input"
+          [(ngModel)]="confirmPassword"
+          required
+        />
+  
+        <button type="submit" class="registration-button">
+          Create your Mediaverse account
+        </button>
+      </form>
+  
+      <div class="already-have-account">
+        <p>Already have an account?</p>
+        <a routerLink="/login" class="signin-link">Sign in</a>
+      </div>
+    </div>
+  </div>
+  

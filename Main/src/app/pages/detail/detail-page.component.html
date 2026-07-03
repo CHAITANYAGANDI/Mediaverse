@@ -1,0 +1,96 @@
+<div *ngIf="loading" class="movie-detail-loading">Loading details...</div>
+<div *ngIf="!loading && !item" class="movie-detail-notfound">Item not found.</div>
+<div *ngIf="error && !loading" class="movie-detail-error" style="color: red;">{{ error }}</div>
+
+<div *ngIf="!loading && item" class="movie-detail-container">
+  <div
+    class="movie-detail-content"
+    [style.backgroundImage]="'url(' + (item.Poster !== 'N/A' ? item.Poster : '') + ')'"
+  >
+    <div class="movie-detail-overlay"></div>
+    <div class="movie-detail-row">
+      <div class="movie-detail-left">
+        <div class="poster-wrapper">
+          <img
+            [src]="item.Poster !== 'N/A' ? item.Poster : 'assets/default-poster.jpg'"
+            [alt]="item.Title"
+            class="detail-poster"
+            (error)="handleImageError($event)"
+          />
+          <button
+            *ngIf="isLoggedIn"
+            class="overlay-icon-btn"
+            [title]="isInWatchlist ? 'Remove from Watchlist' : 'Add to Watchlist'"
+            (click)="handleToggleWatchlist()"
+          >
+            <fa-icon [icon]="isInWatchlist ? faCheck : faPlus"></fa-icon>
+          </button>
+          <button
+            *ngIf="!isLoggedIn"
+            class="overlay-icon-btn"
+            title="Login to add to Watchlist"
+            (click)="navigateToLogin()"
+          >
+            <fa-icon [icon]="faPlus"></fa-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="movie-detail-right">
+        <h1 class="detail-title">{{ item.Title || 'Untitled' }}</h1>
+        <p class="detail-year" *ngIf="item.Year">{{ item.Year }}</p>
+        <p class="detail-genres" *ngIf="item.Genre">
+          <span *ngFor="let g of splitString(item.Genre)" class="genre-pill">{{ g }}</span>
+        </p>
+        <div class="user-avg-rating" *ngIf="averageRating > 0">
+          <span id="user-avg-rating-label">User Rating: </span>
+          <div class="detail-stars">
+            <ng-container *ngFor="let i of [1, 2, 3, 4, 5]">
+              <span class="star" [class.filled]="i <= averageRating">{{ '★' }}</span>
+            </ng-container>
+          </div>
+          <span class="rating-out-of">
+            <span class="rating-left">{{ averageRating | number:'1.1-1' }}</span>
+            <span class="slash"> / </span>
+            <span class="rating-right">5</span>
+          </span>
+        </div>
+        <p class="detail-imdb" *ngIf="item.imdbRating && item.imdbRating !== 'N/A'">
+          IMDb: <strong>{{ item.imdbRating }}</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="movie-detail-lower">
+    <div class="plot-director-container">
+      <div class="plot-section">
+        <h2 *ngIf="item.Plot && item.Plot !== 'N/A'">Plot summary</h2>
+        <p *ngIf="item.Plot && item.Plot !== 'N/A'" class="plot-text">{{ item.Plot }}</p>
+        <p class="updated-by">
+          Uploaded by: {{ uploader }}<br />
+          {{ uploadedDate }}
+        </p>
+      </div>
+      <div class="director-cast-section">
+        <div *ngIf="item.Director && item.Director !== 'N/A'">
+          <h3 class="director-heading">Director</h3>
+          <p class="director-name">{{ item.Director }}</p>
+        </div>
+        <div *ngIf="item.Actors && item.Actors !== 'N/A'">
+          <h3 class="top-cast-heading">Top cast</h3>
+          <ul class="cast-list">
+            <li *ngFor="let actor of splitString(item.Actors)">{{ actor }}</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <app-comments
+      *ngIf="item.id"
+      [movieId]="item.id"
+      (commentsChange)="handleCommentsChange($event)">
+    </app-comments>
+
+  </div>
+</div>

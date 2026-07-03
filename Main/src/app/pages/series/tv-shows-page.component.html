@@ -1,0 +1,47 @@
+<div class="home-container">
+  <main class="main">
+    <p *ngIf="loading">Loading TV shows...</p>
+    <p *ngIf="error" style="color: red;">{{ error }}</p>
+    <ng-container *ngIf="!loading && !error">
+      <div class="card-grid" *ngIf="tvShows.length > 0; else noTvShows">
+        <div
+          class="card"
+          *ngFor="let tvShow of currentTvShows"
+          (click)="handleCardClick(tvShow)"
+          style="cursor: pointer;">
+          <img
+            [src]="tvShow.Poster !== 'N/A' ? tvShow.Poster : 'assets/default-poster.jpg'"
+            [alt]="tvShow.Title || 'TV Show poster'"
+            class="card-img"
+            (error)="handleImageError($event)" />
+          <div class="card-content">
+            <h3 class="card-title" [title]="tvShow.Title || 'Untitled'">
+              {{ (tvShow.Title || 'Untitled') | slice:0:25 }}{{ (tvShow.Title || '').length > 25 ? '...' : '' }}
+            </h3>
+            <div class="card-details">
+              <span *ngIf="tvShow.Year">{{ tvShow.Year }}</span>
+              <span class="card-type">TV Show</span>
+            </div>
+          </div>
+          <div class="card-overlay">
+            View Show
+          </div>
+        </div>
+      </div>
+      <ng-template #noTvShows>
+        <p>No TV shows found.</p>
+      </ng-template>
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button (click)="handleFirstPage()" [disabled]="currentPage === 1">&laquo;</button>
+        <button (click)="handlePrevPage()" [disabled]="currentPage === 1">&lsaquo;</button>
+        <span class="current-page">{{ currentPage }}</span>
+        <button (click)="handleNextPage()" [disabled]="currentPage === totalPages">&rsaquo;</button>
+        <button (click)="handleLastPage()" [disabled]="currentPage === totalPages">&raquo;</button>
+      </div>
+    </ng-container>
+  </main>
+  <footer class="footer">
+    <p>© 2025 Mediaverse. All rights reserved.</p>
+    <p>Discover your favorite movies and TV shows, curated just for you.</p>
+  </footer>
+</div>

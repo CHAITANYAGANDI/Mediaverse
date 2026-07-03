@@ -1,0 +1,62 @@
+
+<div class="delete-list-container">
+    <h1 class="delete-list-title">Delete Movies and TV Shows</h1>
+  
+    <div *ngFor="let item of mediaList; let i = index" class="delete-item-row">
+      <img
+        *ngIf="item.Poster"
+        [src]="item.Poster"
+        [alt]="item.Title"
+        class="delete-item-poster"
+      />
+      <div class="delete-item-info">
+        <div class="delete-item-title-row">
+          <span class="delete-item-number">{{ i + 1 }}.</span>
+          <span
+            class="delete-item-title clickable-title"
+            (click)="navigateToDetail(item)"
+          >
+            {{ item.Title }}<span *ngIf="item.Year"> ({{ item.Year }})</span>
+          </span>
+        </div>
+        <span *ngIf="item.imdbRating" class="delete-item-rating">
+          IMDb: <strong>{{ item.imdbRating }}/10</strong>
+        </span>
+        <span *ngIf="item.Rated" class="delete-item-rated">{{ item.Rated }}</span>
+      </div>
+      <div class="delete-button-container">
+        <button
+          class="delete-item-btn"
+          (click)="handleDeleteClick(item)"
+        >
+          Delete
+        </button>
+      </div>
+    </div>
+  
+    <!-- Confirmation Modal -->
+    <div *ngIf="showConfirmModal && selectedItem" class="delete-modal-overlay">
+      <div class="delete-modal-content">
+        <h2>Confirm Deletion</h2>
+        <p>
+          Are you sure you want to delete "{{ selectedItem.Title }}"?
+          This action cannot be undone.
+        </p>
+        <div class="delete-modal-buttons">
+          <button
+            class="confirm-delete-btn"
+            (click)="handleConfirmDelete()"
+          >
+            Delete
+          </button>
+          <button
+            class="cancel-delete-btn"
+            (click)="handleCloseModal()"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  

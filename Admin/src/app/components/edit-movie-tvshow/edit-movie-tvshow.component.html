@@ -1,0 +1,171 @@
+
+<div class="edit-list-container">
+    <h1 class="edit-list-title">Edit Movies and TV Shows</h1>
+  
+    <div *ngFor="let item of mediaList; let i = index" class="edit-item-row">
+      <img
+        *ngIf="item.Poster"
+        [src]="item.Poster"
+        [alt]="item.Title"
+        class="edit-item-poster"
+      />
+      <div class="edit-item-info">
+        <div class="edit-item-title-row">
+          <span class="edit-item-number">{{ i + 1 }}.</span>
+          <span
+            class="edit-item-title clickable-title"
+            (click)="navigateToDetail(item)"
+          >
+            {{ item.Title }}
+            <span *ngIf="item.Year"> ({{ item.Year }})</span>
+          </span>
+        </div>
+        <span *ngIf="item.imdbRating" class="edit-item-rating">
+          IMDb: <strong>{{ item.imdbRating }}/10</strong>
+        </span>
+        <span *ngIf="item.Rated" class="edit-item-rated">{{ item.Rated }}</span>
+      </div>
+      <div class="edit-button-container">
+        <button class="edit-item-btn" (click)="handleEditClick(item)">Edit</button>
+      </div>
+    </div>
+  
+    <!-- Edit Modal -->
+    <div *ngIf="showEditForm && editingItem" class="edit-modal-overlay">
+      <div class="edit-modal-content">
+        <h2>Edit: {{ editingItem.Title }}</h2>
+        <form (ngSubmit)="handleUpdate()" class="edit-modal-form">
+          <div class="form-group">
+            <label>Type of Media</label>
+            <select [(ngModel)]="editingItem.media_type" name="media_type">
+              <option value="movie">Movie</option>
+              <option value="tvshow">TV Show</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Title</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Title"
+              name="Title"
+            />
+          </div>
+          <div class="form-group">
+            <label>Year</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Year"
+              name="Year"
+            />
+          </div>
+          <div class="form-group">
+            <label>Rating</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Rated"
+              name="Rated"
+            />
+          </div>
+          <div class="form-group">
+            <label>Release Date</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Released"
+              name="Released"
+            />
+          </div>
+          <div class="form-group">
+            <label>Runtime</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Runtime"
+              name="Runtime"
+            />
+          </div>
+          <div class="form-group">
+            <label>Genre</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Genre"
+              name="Genre"
+            />
+          </div>
+          <div class="form-group">
+            <label>Director</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Director"
+              name="Director"
+            />
+          </div>
+          <div class="form-group">
+            <label>Writer</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Writer"
+              name="Writer"
+            />
+          </div>
+          <div class="form-group">
+            <label>Actors (comma separated)</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Actors"
+              name="Actors"
+            />
+          </div>
+          <div class="form-group">
+            <label>Plot</label>
+            <textarea
+              rows="3"
+              [(ngModel)]="editingItem.Plot"
+              name="Plot"
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label>Language</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Language"
+              name="Language"
+            />
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Country"
+              name="Country"
+            />
+          </div>
+          <div class="form-group">
+            <label>Poster URL</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.Poster"
+              name="Poster"
+            />
+          </div>
+          <div class="form-group">
+            <label>IMDb Rating</label>
+            <input
+              type="text"
+              [(ngModel)]="editingItem.imdbRating"
+              name="imdbRating"
+            />
+          </div>
+          <div class="edit-modal-buttons">
+            <button type="submit" class="save-edit-btn">Update</button>
+            <button
+              type="button"
+              class="cancel-edit-btn"
+              (click)="handleCloseModal()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+  

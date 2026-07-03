@@ -1,0 +1,49 @@
+<div class="watchlist-container">
+    <h1 class="watchlist-heading">My Watchlist</h1>
+    <p class="watchlist-description">Your Watchlist is the place to track the titles you want to watch.</p>
+  
+    <p *ngIf="loading">Loading your watchlist…</p>
+  
+    <ng-container *ngIf="!loading">
+      <p *ngIf="watchlist.length === 0" class="no-items">
+        No items in your watchlist.
+      </p>
+  
+      <div *ngIf="watchlist.length > 0">
+        <div class="card-grid">
+          <div
+            class="card"
+            *ngFor="let item of currentItems"
+            (click)="handleCardClick(item)"
+          >
+            <img [src]="item.Poster" [alt]="item.Title" class="card-img" />
+  
+            <div class="card-content">
+              <h3 class="card-title">
+                {{ item.Title.length > 25 ? (item.Title | slice:0:25) + '…' : item.Title }}
+              </h3>
+              <div class="card-details">
+                <span *ngIf="item.Year">{{ item.Year }}</span>
+                <span class="card-type">
+                  {{ (item.Type || item.type)?.toLowerCase() === 'movie' ? 'Movie' : 'TV Show' }}
+                </span>
+              </div>
+            </div>
+  
+            <div class="card-overlay">
+              {{ (item.Type || item.type)?.toLowerCase() === 'movie' ? 'View Movie' : 'View Show' }}
+            </div>
+          </div>
+        </div>
+  
+        <div class="pagination" *ngIf="watchlist.length > itemsPerPage">
+          <button (click)="firstPage()" [disabled]="currentPage===1">&laquo;</button>
+          <button (click)="prevPage()"  [disabled]="currentPage===1">&lsaquo;</button>
+          <span class="current-page">{{ currentPage }}</span>
+          <button (click)="nextPage()"  [disabled]="currentPage===totalPages">&rsaquo;</button>
+          <button (click)="lastPage()"  [disabled]="currentPage===totalPages">&raquo;</button>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  

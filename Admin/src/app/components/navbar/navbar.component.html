@@ -1,0 +1,41 @@
+
+<header class="admin-header">
+    <div class="admin-header-left">
+      <fa-icon [icon]="faFilm" class="login-icon"></fa-icon>
+      <h1 class="navbar-brand">Mediaverse</h1>
+    </div>
+  
+    <div class="admin-header-center">
+      <h1 class="admin-console-title">Admin Console</h1>
+    </div>
+  
+    <div class="admin-header-right">
+      <div class="admin-user-dropdown">
+        <fa-icon
+          [icon]="faUserCircle"
+          class="admin-user-icon"
+          (click)="toggleDropdown()"
+        ></fa-icon>
+        <div
+          class="admin-user-dropdown-content"
+          [ngClass]="{ show: showDropdown }"
+        >
+          <button
+            *ngIf="isAdmin"
+            class="admin-dropdown-item logout-btn"
+            (click)="handleLogout()"
+          >
+            Logout
+          </button>
+          <a
+            *ngIf="!isAdmin"
+            routerLink="/login"
+            class="admin-dropdown-item login-btn"
+          >
+            Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+  

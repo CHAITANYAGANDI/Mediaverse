@@ -1,0 +1,50 @@
+<div class="personal-info-container">
+    <ng-container *ngIf="loading">
+      Loading user data...
+    </ng-container>
+  
+    <ng-container *ngIf="!loading && error">
+      <div class="error-message">{{ error }}</div>
+    </ng-container>
+  
+    <ng-container *ngIf="!loading && !error && user">
+      <h1 class="personal-info-title">Change your Personal Information</h1>
+      <form class="personal-info-form" (ngSubmit)="handleSaveChanges()">
+        <div class="form-group">
+          <label for="gender">Gender:</label>
+          <select id="gender" [(ngModel)]="gender" name="gender">
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <!-- Add more if needed -->
+          </select>
+        </div>
+  
+        <div class="form-group">
+          <label for="dob">Date of Birth:</label>
+          <input
+            type="date"
+            id="dob"
+            [(ngModel)]="dob"
+            name="dob"
+            required
+          />
+        </div>
+  
+        <div class="form-group">
+          <label for="country">Country/Region of Residence:</label>
+          <select id="country" [(ngModel)]="country" name="country">
+            <option>United States</option>
+            <option>Canada</option>
+            <option>United Kingdom</option>
+            <option>Australia</option>
+            <option>Other</option>
+          </select>
+        </div>
+  
+        <button type="submit" class="save-personal-info-btn">
+          Submit
+        </button>
+      </form>
+    </ng-container>
+  </div>
+  

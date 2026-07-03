@@ -1,0 +1,39 @@
+<div class="account-settings-container">
+    <h1 class="account-settings-title">Account Settings</h1>
+    <p class="account-settings-subtitle">
+      Manage your profile, security settings, and personal information here.
+    </p>
+  
+    <div class="account-settings-options">
+      <button class="settings-btn" (click)="handleEditProfile()">
+        Edit Profile
+      </button>
+      <button class="settings-btn" (click)="handleLoginSecurity()">
+        Login &amp; Security
+      </button>
+      <button class="settings-btn" (click)="handlePersonalInfo()">
+        Personal Information
+      </button>
+      <button class="settings-btn delete-btn" (click)="handleDeleteAccountClick()">
+        Delete Account
+      </button>
+    </div>
+  
+    <!-- Confirmation dialog -->
+    <div *ngIf="showConfirm" class="delete-confirmation-overlay">
+      <div class="delete-confirmation-dialog">
+        <h2>Confirm Account Deletion</h2>
+        <p>
+          This action will permanently delete your account and all related data.
+          Continue?
+        </p>
+        <div class="dialog-buttons">
+          <button class="delete-btn" (click)="handleConfirmDelete()">Delete</button>
+          <button class="cancel-btn" (click)="handleCancelDelete()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- ngx‑toastr will inject its container automatically -->
+  </div>
+  

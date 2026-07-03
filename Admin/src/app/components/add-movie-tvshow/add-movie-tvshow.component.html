@@ -1,0 +1,158 @@
+<div class="add-media-container">
+    <h1 class="add-media-title">Add Movie / TV Show</h1>
+    <p class="add-media-description">
+      Fill in the details below to request a new title.
+    </p>
+    <form class="add-media-form" (ngSubmit)="handleSubmit()">
+      <div class="form-group">
+        <label for="type">Type of Media</label>
+        <select id="type" name="type" [(ngModel)]="formData.type">
+          <option value="movie">Movie</option>
+          <option value="tvshow">TV Show</option>
+        </select>
+      </div>
+  
+      <div class="form-group">
+        <label for="title">Title</label>
+        <input
+          id="title"
+          name="title"
+          type="text"
+          [(ngModel)]="formData.title"
+          required
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="year">Year</label>
+        <input
+          id="year"
+          name="year"
+          type="text"
+          [(ngModel)]="formData.year"
+          required
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="rated">Rating</label>
+        <input
+          id="rated"
+          name="rated"
+          type="text"
+          [(ngModel)]="formData.rated"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="releaseDate">Release Date</label>
+        <input
+          id="releaseDate"
+          name="releaseDate"
+          type="text"
+          [(ngModel)]="formData.releaseDate"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="runtime">Runtime</label>
+        <input
+          id="runtime"
+          name="runtime"
+          type="text"
+          [(ngModel)]="formData.runtime"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="genre">Genre</label>
+        <input
+          id="genre"
+          name="genre"
+          type="text"
+          [(ngModel)]="formData.genre"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="director">Director</label>
+        <input
+          id="director"
+          name="director"
+          type="text"
+          [(ngModel)]="formData.director"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="writer">Writer</label>
+        <input
+          id="writer"
+          name="writer"
+          type="text"
+          [(ngModel)]="formData.writer"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="actors">Actors (comma separated)</label>
+        <input
+          id="actors"
+          name="actors"
+          type="text"
+          [(ngModel)]="formData.actors"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="plot">Plot</label>
+        <textarea
+          id="plot"
+          name="plot"
+          [(ngModel)]="formData.plot"
+        ></textarea>
+      </div>
+  
+      <div class="form-group">
+        <label for="language">Language</label>
+        <input
+          id="language"
+          name="language"
+          type="text"
+          [(ngModel)]="formData.language"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="country">Country</label>
+        <input
+          id="country"
+          name="country"
+          type="text"
+          [(ngModel)]="formData.country"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="poster">Poster URL</label>
+        <input
+          id="poster"
+          name="poster"
+          type="url"
+          [(ngModel)]="formData.poster"
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="imdbRating">IMDb Rating</label>
+        <input
+          id="imdbRating"
+          name="imdbRating"
+          type="text"
+          [(ngModel)]="formData.imdbRating"
+        />
+      </div>
+  
+      <button type="submit" class="add-media-submit">Submit</button>
+    </form>
+  </div>

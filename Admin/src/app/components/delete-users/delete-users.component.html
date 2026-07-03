@@ -1,0 +1,61 @@
+
+<div class="delete-users-container">
+    <h1 class="delete-users-title">Delete Users</h1>
+  
+    <div *ngIf="isLoading" class="loading-users">Loading users...</div>
+    <div *ngIf="error" class="error-message">{{ error }}</div>
+  
+    <div *ngIf="!isLoading && !error && users.length === 0" class="no-users-row">
+      No users found.
+    </div>
+  
+    <div *ngIf="!isLoading && !error && users.length > 0" class="table-container">
+      <div class="table-scroll">
+        <table class="delete-users-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Username</th>
+              <th>Role</th>
+              <th>Joined On</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td>{{ user.name || 'N/A' }}</td>
+              <td>{{ user.email || 'N/A' }}</td>
+              <td>{{ user.user_name || 'N/A' }}</td>
+              <td>
+                <span [ngClass]="user.isAdmin ? 'admin-badge' : 'user-badge'">
+                  {{ user.isAdmin ? 'Admin' : 'User' }}
+                </span>
+              </td>
+              <td>{{ user.createdAt | date:'mediumDate' }}</td>
+              <td>
+                <button class="delete-user-btn" (click)="openConfirmModal(user)">Delete</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">Total Users: {{ users.length }}</div>
+    </div>
+  
+    <!-- Confirmation Modal -->
+    <div *ngIf="showConfirmModal && userToDelete" class="delete-modal-overlay">
+      <div class="delete-modal-content">
+        <h2>Confirm Deletion</h2>
+        <p>
+          Are you sure you want to delete
+          <strong>{{ userToDelete.name }}</strong>?
+          This action cannot be undone.
+        </p>
+        <div class="delete-modal-buttons">
+          <button class="delete-confirm-btn" (click)="confirmDelete()">Delete</button>
+          <button class="delete-cancel-btn" (click)="cancelDelete()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>

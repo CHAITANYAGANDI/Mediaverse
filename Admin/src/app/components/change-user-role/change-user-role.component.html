@@ -1,0 +1,61 @@
+<div class="change-role-container">
+    <h1 class="change-role-title">Change User Role</h1>
+  
+    <div *ngIf="isLoading" class="change-role-loading">Loading users...</div>
+    <div *ngIf="error" class="change-role-error">{{ error }}</div>
+    <div *ngIf="!isLoading && !error && users.length === 0" class="no-users-row">
+      No users found.
+    </div>
+  
+    <div *ngIf="!isLoading && !error && users.length > 0" class="change-role-table-container">
+      <div class="table-scroll">
+        <table class="change-role-table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Username</th>
+              <th>Current Role</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let user of users">
+              <td>{{ user.name }}</td>
+              <td>{{ user.email }}</td>
+              <td>{{ user.user_name }}</td>
+              <td>
+                <span class="role-badge {{ user.isAdmin ? 'admin-badge' : 'user-badge' }}">
+                  {{ user.isAdmin ? 'Admin' : 'User' }}
+                </span>
+              </td>
+              <td>
+                <button class="change-role-btn" (click)="openConfirmModal(user)">
+                  {{ user.isAdmin ? 'Make User' : 'Make Admin' }}
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">Total Users: {{ users.length }}</div>
+    </div>
+  
+    <!-- Confirmation Modal -->
+    <div *ngIf="showConfirmModal && userToChange" class="role-modal-overlay">
+      <div class="role-modal-content">
+        <h2>Confirm Role Change</h2>
+        <p>
+          Are you sure you want to change the role of
+          <strong>{{ userToChange.name }}</strong> from
+          <strong>{{ userToChange.isAdmin ? 'Admin' : 'User' }}</strong>
+          to
+          <strong>{{ userToChange.isAdmin ? 'User' : 'Admin' }}</strong>?
+        </p>
+        <div class="role-modal-buttons">
+          <button class="role-confirm-btn" (click)="confirmChangeRole()">Change</button>
+          <button class="role-cancel-btn" (click)="cancelChangeRole()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>

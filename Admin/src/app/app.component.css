@@ -1,0 +1,26 @@
+/* Layout container: sidebar on the left, content on the right, all dark */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: #121212;
+    color: #fff;
+    flex-direction: column; /* if you prefer header on top, sidebar + content below */
+  }
+  
+  /* This row holds the sidebar + main content horizontally */
+  .admin-main {
+    display: flex;
+    flex: 1;
+    background-color: #1b1b1b;
+  }
+  
+  /* The right‐side content area */
+  .admin-content {
+    flex: 1;
+    padding: 1rem;
+    background-color: #000;
+    color: #fff;
+    box-sizing: border-box;
+  }
+  
+  

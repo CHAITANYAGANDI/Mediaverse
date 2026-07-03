@@ -1,0 +1,128 @@
+
+<div class="home-container">
+    <main class="main">
+      <!-- Show loading message -->
+      <ng-container *ngIf="loading; else loadedContent">
+        <p>Loading content...</p>
+      </ng-container>
+  
+      <ng-template #loadedContent>
+        <!-- Welcome Section for non-logged in users -->
+        <ng-container *ngIf="!isLoggedIn; else loggedInContent">
+          <div class="welcome-section">
+            <h1>Welcome to Mediaverse</h1>
+            <div class="welcome-content">
+              <p>Your ultimate destination for discovering, tracking, and enjoying the best movies and TV shows from around the world.</p>
+              <div class="features">
+                <div class="feature">
+                  <h3>Personalized Recommendations</h3>
+                  <p>Get tailored suggestions based on your viewing history and ratings. The more you use Mediaverse, the better we understand your taste.</p>
+                </div>
+                <div class="feature">
+                  <h3>Extensive Library</h3>
+                  <p>Access our vast collection of movies and TV shows spanning all genres, eras, and countries. From Hollywood blockbusters to indie gems.</p>
+                </div>
+                <div class="feature">
+                  <h3>Track Your Watching</h3>
+                  <p>Create watchlists, mark favorites, and keep track of what you've already seen. Never lose track of your entertainment journey.</p>
+                </div>
+              </div>
+              <div class="cta-buttons">
+                <button (click)="navigateTo('/login')" class="primary-btn">Log In</button>
+                <button (click)="navigateTo('/register')" class="secondary-btn">Sign Up</button>
+              </div>
+              <p class="welcome-footer">Join thousands of entertainment enthusiasts already enjoying the Mediaverse experience.</p>
+            </div>
+          </div>
+        </ng-container>
+  
+        <!-- Content for logged in users -->
+        <ng-template #loggedInContent>
+          <!-- Recommendations Section -->
+          <ng-container *ngIf="loadingRecommendations">
+            <div class="recommended-section" style="margin-bottom: 2rem;">
+              <h2 style="font-size: 1.8rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+                Recommended For You
+              </h2>
+              <p>Loading recommendations...</p>
+            </div>
+          </ng-container>
+  
+          <ng-container *ngIf="!loadingRecommendations && recommendationsError">
+            <div class="recommended-section" style="margin-bottom: 2rem;">
+              <h2 style="font-size: 1.8rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+                Recommended For You
+              </h2>
+              <p>Error loading recommendations: {{ recommendationsError }}</p>
+            </div>
+          </ng-container>
+  
+          <ng-container *ngIf="!loadingRecommendations && !recommendationsError && recommended.length > 0">
+            <div class="recommended-section" style="margin-bottom: 2rem;">
+              <h2 style="font-size: 1.8rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+                Recommended For You
+              </h2>
+              <div class="card-grid">
+                <div class="card" *ngFor="let item of recommended" (click)="handleCardClick(item)" style="cursor: pointer;">
+                  <img [src]="item.Poster || item.poster || '/default-poster.jpg'" 
+                       alt="{{ item.Title || item.title || 'Movie poster' }}" 
+                       class="card-img" 
+                       (error)="item.Poster = '/default-poster.jpg'">
+                  <div class="card-content">
+                    <h3 class="card-title">
+                      {{ (item.Title || item.title || 'Untitled') | slice:0:25 }}{{ (item.Title || item.title || 'Untitled').length > 25 ? '...' : '' }}
+                    </h3>
+                    <div class="card-details">
+                      <span *ngIf="item.Year || item.year">{{ item.Year || item.year }}</span>
+                      <span class="card-type" *ngIf="(item.Type || item.media_type)?.toLowerCase() === 'movie'">Movie</span>
+                      <span class="card-type" *ngIf="((item.Type || item.media_type)?.toLowerCase() === 'series') || ((item.Type || item.media_type)?.toLowerCase() === 'tvshow')">TV Show</span>
+                    </div>
+                  </div>
+                  <div class="card-overlay" (click)="$event.stopPropagation(); handleCardClick(item)">
+                    {{ (item.Type || item.media_type || '').toLowerCase() === 'movie' ? 'View Movie' : 'View Show' }}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </ng-container>
+  
+          <!-- All Media Section (shown if there are no recommendations or explicitly requested) -->
+          <ng-container *ngIf="showAllMedia || recommended.length === 0">
+            <h2 style="font-size: 1.8rem; color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 0.5rem; margin-bottom: 1.5rem;">
+              {{ isLoggedIn ? 'Explore All' : 'Featured Content' }}
+            </h2>
+            <div class="card-grid">
+              <div class="card" *ngFor="let item of currentItems" (click)="handleCardClick(item)" style="cursor: pointer;">
+                <img [src]="item.Poster || item.poster || '/default-poster.jpg'" 
+                     alt="{{ item.Title || item.title || 'Movie poster' }}" 
+                     class="card-img" 
+                     (error)="item.Poster = '/default-poster.jpg'">
+                <div class="card-content">
+                  <h3 class="card-title">
+                    {{ (item.Title || item.title || 'Untitled') | slice:0:25 }}{{ (item.Title || item.title || 'Untitled').length > 25 ? '...' : '' }}
+                  </h3>
+                  <div class="card-details">
+                    <span *ngIf="item.Year || item.year">{{ item.Year || item.year }}</span>
+                    <span class="card-type" *ngIf="(item.Type || item.media_type)?.toLowerCase() === 'movie'">Movie</span>
+                    <span class="card-type" *ngIf="((item.Type || item.media_type)?.toLowerCase() === 'series') || ((item.Type || item.media_type)?.toLowerCase() === 'tvshow')">TV Show</span>
+                  </div>
+                </div>
+                <div class="card-overlay" (click)="$event.stopPropagation(); handleCardClick(item)">
+                  {{ (item.Type || item.media_type || '').toLowerCase() === 'movie' ? 'View Movie' : 'View Show' }}
+                </div>
+              </div>
+            </div>
+            <!-- Pagination -->
+            <div class="pagination" *ngIf="items.length > itemsPerPage">
+              <button (click)="handleFirstPage()" [disabled]="currentPage === 1">&laquo;</button>
+              <button (click)="handlePrevPage()" [disabled]="currentPage === 1">&lsaquo;</button>
+              <span class="current-page">{{ currentPage }}</span>
+              <button (click)="handleNextPage()" [disabled]="currentPage === totalPages">&rsaquo;</button>
+              <button (click)="handleLastPage()" [disabled]="currentPage === totalPages">&raquo;</button>
+            </div>
+          </ng-container>
+        </ng-template>
+      </ng-template>
+    </main>
+  </div>
+  

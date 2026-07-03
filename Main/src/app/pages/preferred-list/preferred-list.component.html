@@ -1,0 +1,101 @@
+<div class="list-details-container">
+
+    <div class="list-header">
+      <h1 class="list-title">Your Preferred List of Movies and TV Shows</h1>
+    </div>
+  
+    <div class="add-title-section">
+      <p class="add-title-heading">Add Movie / TV Show to this list</p>
+      <input
+  type="text"
+  class="add-title-input"
+  placeholder="Search with Movie / TV Show Title to add"
+  [(ngModel)]="searchTerm"         
+  (ngModelChange)="searchSubject.next($event)"
+  (focus)="onSearchFocus()"
+        aria-label="Search to add media"
+      />
+      <div class="search-dropdown" *ngIf="showDropdown && searchResults.length > 0">
+        <div
+          *ngFor="let mediaItem of searchResults | slice:0:8; trackBy: trackById"
+          class="search-dropdown-item"
+          (click)="handleAddItem(mediaItem)"
+          tabindex="0"
+          (keydown.enter)="handleAddItem(mediaItem)"
+          role="button"
+          [attr.aria-label]="'Add ' + mediaItem.Title + (mediaItem.Year ? ' (' + mediaItem.Year + ')' : '')"
+        >
+          <img
+            *ngIf="mediaItem.Poster && mediaItem.Poster !== 'N/A'"
+            [src]="mediaItem.Poster"
+            [alt]="mediaItem.Title + ' Poster'"
+            class="search-result-poster"
+            loading="lazy"
+          />
+          <div *ngIf="!mediaItem.Poster || mediaItem.Poster === 'N/A'" class="search-result-poster no-poster-placeholder"></div>
+          <span class="search-result-text">
+            {{ mediaItem.Title }} {{ mediaItem.Year ? '(' + mediaItem.Year + ')' : '' }}
+          </span>
+          <fa-icon [icon]="faPlus" class="add-icon" aria-hidden="true"></fa-icon>
+        </div>
+      </div>
+       <div *ngIf="isLoadingMedia && searchTerm" class="search-loading">Searching...</div>
+    </div>
+  
+    <div class="list-items-container">
+      <div *ngIf="isLoadingList" class="loading-indicator">Loading your list...</div>
+  
+      <div *ngIf="!isLoadingList && listData.length === 0" class="no-titles">
+        Your preferred list is empty. Use the search above to add items.
+      </div>
+  
+      <div *ngIf="!isLoadingList && listData.length > 0">
+        <div
+          *ngFor="let item of listData; let i = index; trackBy: trackById"
+          class="list-item-row"
+          [attr.aria-labelledby]="'item-title-' + item.id"
+        >
+          <button
+            class="remove-history-item-btn"
+            (click)="handleRemoveItem(item.id)"
+            [title]="'Remove ' + item.Title + ' from list'"
+            [attr.aria-label]="'Remove ' + item.Title + ' from list'"
+          >
+            <fa-icon [icon]="faTimes" class="remove-icon" aria-hidden="true"></fa-icon>
+          </button>
+  
+          <img
+            *ngIf="item.Poster && item.Poster !== 'N/A'"
+            [src]="item.Poster"
+            [alt]="item.Title + ' Poster'"
+            class="list-item-poster"
+            loading="lazy"
+          />
+           <div *ngIf="!item.Poster || item.Poster === 'N/A'" class="list-item-poster no-poster-placeholder"></div>
+  
+          <div class="list-item-info">
+            <div class="item-title-row">
+              <span class="list-item-number">{{ i + 1 }}.</span>
+              <a
+  class="list-item-title clickable-title"
+  [routerLink]="getRoute(item)"
+  (click)="verifyToken()"
+  [title]="'View details for ' + item.Title"
+>
+  {{ item.Title }} {{ item.Year ? '(' + item.Year + ')' : '' }}
+</a>
+            </div>
+            <span *ngIf="item.imdbRating && item.imdbRating !== 'N/A'" class="list-item-rating">
+              IMDb: <strong class="list-item-rating-value">{{ item.imdbRating }}/10</strong>
+            </span>
+            <span *ngIf="item.Rated && item.Rated !== 'N/A'" class="list-item-rated">
+              {{ item.Rated }}
+            </span>
+            <span *ngIf="item.addedAt" class="list-item-added-date">
+              Added {{ item.addedAt | date:'MMM d, y' }}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>

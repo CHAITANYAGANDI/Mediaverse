@@ -1,0 +1,56 @@
+<div class="requested-media-container">
+    <h1 class="requested-media-title">Requested Media</h1>
+  
+    <p *ngIf="loading" class="loading-media">Loading requested media...</p>
+  
+    <p *ngIf="!loading && error" class="error-media" style="color: red;">{{ error }}</p>
+  
+    <ng-container *ngIf="isLoggedIn">
+        <p *ngIf="!loading && !error && requestedMediaList.length === 0" class="no-media">
+          You haven't requested any media yet.
+        </p>
+  
+        <div *ngIf="!loading && !error && requestedMediaList.length > 0" class="requested-media-list">
+          <div *ngFor="let media of requestedMediaList" class="requested-media-item">
+             <div class="poster-container">
+                  <img
+                  [src]="media.Poster !== 'N/A' ? media.Poster : 'assets/default-poster.jpg'"
+                  [alt]="media.Title || 'Media poster'"
+                  class="media-poster"
+                  (error)="handleImageError($event)"
+                  (click)="navigateToDetails(media)"
+                  style="cursor: pointer;"
+                  />
+              </div>
+              <div class="info-container" (click)="navigateToDetails(media)" style="cursor: pointer;">
+                   <div class="top-row">
+                      <span class="media-title">
+                          {{ media.Title || 'Untitled' }}{{ media.Year ? ' (' + media.Year + ')' : '' }}
+                      </span>
+                      <span *ngIf="media.imdbRating && media.imdbRating !== 'N/A'" class="media-imdb">
+                          IMDb: {{ media.imdbRating }}/10
+                      </span>
+                      <span *ngIf="media.Rated" class="media-rated">
+                          {{ media.Rated }}
+                      </span>
+                  </div>
+                  <div class="middle-row">
+                      <p class="media-status" [ngClass]="getStatusDisplay(media.request_status || '').class">
+                          {{ getStatusDisplay(media.request_status || '').text }}
+                      </p>
+                  </div>
+                  <div class="bottom-row">
+                      <span class="requested-date">
+                          Requested on {{ media.createdAt | date:'MMM d, y' }}
+                      </span>
+                      <button
+                          *ngIf="(media.request_status || '').toLowerCase() === 'pending'"
+                          class="withdraw-btn"
+                          (click)="handleWithdraw(media.id); $event.stopPropagation()">
+                          Withdraw
+                      </button>
+                  </div>
+              </div>
+              </div>
+          </div>
+        </ng-container> </div>

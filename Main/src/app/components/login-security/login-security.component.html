@@ -1,0 +1,53 @@
+<div class="login-security-container">
+    <ng-container *ngIf="loading">
+      Loading user data...
+    </ng-container>
+  
+    <ng-container *ngIf="!loading && error">
+      {{ error }}
+    </ng-container>
+  
+    <ng-container *ngIf="!loading && !error">
+      <ng-container *ngIf="user; else noUser">
+        <h1 class="login-security-title">Login &amp; Security</h1>
+        <p class="login-security-subtitle">
+          Manage your login credentials and security options below.
+        </p>
+  
+        <div class="login-security-list">
+          <div class="security-row">
+            <div class="security-label">Name:</div>
+            <div class="security-value">{{ user.name || 'No name set' }}</div>
+            <button class="security-edit-btn" (click)="handleEditName()">
+              Edit
+            </button>
+          </div>
+  
+          <div class="security-row">
+            <div class="security-label">Email:</div>
+            <div class="security-value">{{ user.email || 'No email set' }}</div>
+            <button class="security-edit-btn" (click)="handleEditEmail()">
+              Edit
+            </button>
+          </div>
+  
+          <div class="security-row">
+            <div class="security-label">Password:</div>
+            <div class="security-value">{{ maskedPassword }}</div>
+            <button class="security-edit-btn" (click)="handleEditPassword()">
+              Edit
+            </button>
+          </div>
+        </div>
+  
+        <div class="done-button-row">
+          <button class="done-button" (click)="handleDone()">Done</button>
+        </div>
+      </ng-container>
+  
+      <ng-template #noUser>
+        <p>No user data found.</p>
+      </ng-template>
+    </ng-container>
+  </div>
+  

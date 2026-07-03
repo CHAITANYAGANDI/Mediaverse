@@ -1,0 +1,14 @@
+/* You can add global styles to this file, and also import other style files */
+/* src/styles.css */
+
+/* Add this block here (or merge with existing body styles if any) */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #1b1b1b; /* Dark background */
+    color: #fff; /* Default text color */
+  }
+  
+  /* Other global styles might be here already */
+  html, body { height: 100%; }
+  body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }

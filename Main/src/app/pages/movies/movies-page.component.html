@@ -1,0 +1,53 @@
+
+<div class="home-container">
+  <main class="main">
+    <p *ngIf="loading">Loading movies...</p>
+    <p *ngIf="error" style="color: red;">{{ error }}</p>
+    <ng-container *ngIf="!loading && !error">
+      <div class="card-grid" *ngIf="movies.length > 0; else noMovies">
+        <div class="card"
+             *ngFor="let movie of currentMovies"
+             (click)="handleCardClick(movie)"
+             style="cursor: pointer;">
+          <img [src]="movie.Poster !== 'N/A' ? movie.Poster : 'assets/default-poster.jpg'"
+               [alt]="movie.Title || 'Movie poster'"
+               class="card-img"
+               (error)="handleImageError($event)" />
+          <div class="card-content">
+            <h3 class="card-title" [title]="movie.Title || 'Untitled'">
+              {{ (movie.Title || 'Untitled') | slice:0:25 }}{{ (movie.Title || '').length > 25 ? '...' : '' }}
+            </h3>
+            <div class="card-details">
+              <span *ngIf="movie.Year">{{ movie.Year }}</span>
+              <span *ngIf="(movie.Type || movie.media_type)?.toLowerCase() === 'movie'" class="card-type">
+                Movie
+              </span>
+              <span *ngIf="((movie.Type || movie.media_type)?.toLowerCase() === 'series') 
+                           || ((movie.Type || movie.media_type)?.toLowerCase() === 'tvshow')" class="card-type">
+                TV Show
+              </span>
+            </div>
+          </div>
+          <div class="card-overlay">
+            {{ (movie.Type || movie.media_type)?.toLowerCase() === 'movie' ? 'View Movie' : 'View Show' }}
+          </div>
+        </div>
+      </div>
+      <ng-template #noMovies>
+        <p>No movies found.</p>
+      </ng-template>
+      <!-- Pagination -->
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button (click)="handleFirstPage()" [disabled]="currentPage === 1">&laquo;</button>
+        <button (click)="handlePrevPage()" [disabled]="currentPage === 1">&lsaquo;</button>
+        <span class="current-page">{{ currentPage }}</span>
+        <button (click)="handleNextPage()" [disabled]="currentPage === totalPages">&rsaquo;</button>
+        <button (click)="handleLastPage()" [disabled]="currentPage === totalPages">&raquo;</button>
+      </div>
+    </ng-container>
+  </main>
+  <footer class="footer">
+    <p>© 2025 Mediaverse. All rights reserved.</p>
+    <p>Discover your favorite movies and TV shows, curated just for you.</p>
+  </footer>
+</div>

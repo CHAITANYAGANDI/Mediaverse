@@ -1,0 +1,15 @@
+
+<ng-container *ngIf="showLayout">
+    <app-admin-navbar></app-admin-navbar>
+    <div class="admin-main">
+      <app-sidebar></app-sidebar>
+      <div class="admin-content">
+        <router-outlet></router-outlet>
+      </div>
+    </div>
+  </ng-container>
+  
+  <ng-container *ngIf="!showLayout">
+    <router-outlet></router-outlet>
+  </ng-container>
+  

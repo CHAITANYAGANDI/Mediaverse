@@ -1,0 +1,47 @@
+
+<div class="review-moderation-container">
+    <div *ngIf="loading">Loading reviews...</div>
+  
+    <ng-container *ngIf="!loading">
+      <h1 class="review-moderation-title">Review Moderation</h1>
+      <h2 class="section-heading">Profane Reviews</h2>
+  
+      <p *ngIf="profaneReviews.length === 0" class="no-reviews">
+        No profane reviews found.
+      </p>
+  
+      <div *ngIf="profaneReviews.length > 0" class="reviews-list">
+        <div *ngFor="let rev of profaneReviews" class="review-item profane">
+          <div class="poster-container">
+            <img [src]="rev.Poster" [alt]="rev.Title" class="review-poster" />
+          </div>
+          <div class="review-info">
+            <div class="top-row">
+              <span class="review-title">
+                {{ rev.Title }}
+                <span *ngIf="rev.Year">({{ rev.Year }})</span>
+              </span>
+              <span *ngIf="rev.imdbRating" class="review-imdb">
+                IMDb: {{ rev.imdbRating }}/10
+              </span>
+              <span *ngIf="rev.Rated" class="review-rated">
+                {{ rev.Rated }}
+              </span>
+            </div>
+            <div class="middle-row">
+              <p class="review-text">{{ rev.text }}</p>
+            </div>
+            <div class="bottom-row">
+              <span class="review-date">
+                Reviewed on {{ rev.date || 'N/A' }}
+              </span>
+              <button class="delete-btn" (click)="handleDeleteReview(rev.id)">
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </div>
+  

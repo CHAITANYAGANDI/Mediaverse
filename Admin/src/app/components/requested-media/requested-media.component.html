@@ -1,0 +1,50 @@
+
+<div class="requested-media-container">
+    <h1 class="requested-media-title">Requested Media</h1>
+  
+    <p *ngIf="requestedMediaList.length === 0" class="no-media">
+      No media requested yet.
+    </p>
+  
+    <div *ngIf="requestedMediaList.length > 0" class="requested-media-list">
+      <div *ngFor="let media of requestedMediaList" class="requested-media-item">
+        <div class="poster-container" (click)="navigateToDetails(media)">
+          <img [src]="media.Poster" [alt]="media.title" class="media-poster" />
+        </div>
+        <div class="info-container" (click)="navigateToDetails(media)">
+          <div class="top-row">
+            <span class="media-title">
+              {{ media.title }}<span *ngIf="media.year"> ({{ media.year }})</span>
+            </span>
+            <span *ngIf="media.imdbRating" class="media-imdb">
+              IMDb: {{ media.imdbRating }}/10
+            </span>
+            <span *ngIf="media.Rated" class="media-rated">
+              {{ media.Rated }}
+            </span>
+          </div>
+          <div class="middle-row">
+            <p class="media-status {{ media.request_status | lowercase }}">
+              {{ media.request_status === 'pending' ? 'Waiting for Approval' : (media.request_status | titlecase) }}
+            </p>
+          </div>
+          <div class="bottom-row">
+            <span class="requested-date">
+              Requested on {{ media.createdAt | date:'mediumDate' }}
+            </span>
+            <ng-container *ngIf="media.request_status === 'pending'">
+              <div class="admin-actions" (click)="$event.stopPropagation()">
+                <button class="approve-btn" (click)="handleStatusChange(media.id, 'approved')">
+                  Approve
+                </button>
+                <button class="reject-btn" (click)="handleStatusChange(media.id, 'declined')">
+                  Reject
+                </button>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

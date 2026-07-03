@@ -1,0 +1,36 @@
+<div class="profile-container">
+    <div class="profile-top">
+      <div
+        class="profile-avatar"
+        [style.background-image]="getAvatarStyle()"
+      ></div>
+      <div class="profile-info">
+        <h1 class="profile-username">{{ userName }}</h1>
+        <p class="profile-joined">Joined {{ joinedDate }}</p>
+        <p *ngIf="bio" class="profile-bio">{{ bio }}</p>
+        <button class="edit-profile-btn" (click)="handleEditProfile()">
+          Edit profile
+        </button>
+      </div>
+    </div>
+  
+    <div class="profile-stats">
+      <div class="profile-stat-box" (click)="goToAddedMedia()">
+        <span class="stat-value">{{ addedMediaCount }}</span>
+        <span class="stat-title">Added Media</span>
+      </div>
+      <div class="profile-stat-box" (click)="goToWatchList()">
+        <span class="stat-value">{{ watchlistCount }}</span>
+        <span class="stat-title">Watch List</span>
+      </div>
+      <div class="profile-stat-box" (click)="goToPreferredList()">
+        <span class="stat-value">{{ preferredListCount }}</span>
+        <span class="stat-title">Preferred List</span>
+      </div>
+      <div class="profile-stat-box" (click)="goToWatchHistory()">
+        <span class="stat-value">{{ watchHistoryCount }}</span>
+        <span class="stat-title">Watch History</span>
+      </div>
+    </div>
+  </div>
+  

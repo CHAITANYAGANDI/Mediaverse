@@ -1,0 +1,57 @@
+<div class="search-results-container">
+  <main class="main">
+    <div *ngIf="loading" class="search-loading">
+      Loading search results...
+    </div>
+    <div *ngIf="error && !loading" class="error">{{ error }}</div>
+
+    <ng-container *ngIf="!loading && !error">
+      <div *ngIf="items.length; else noResults" class="card-grid">
+        <div
+          class="card"
+          *ngFor="let item of currentItems"
+          (click)="handleCardClick(item)"
+          style="cursor: pointer;"
+        >
+          <img
+            [src]="item.Poster !== 'N/A' ? item.Poster : 'assets/default-poster.jpg'"
+            [alt]="item.Title || 'Poster'"
+            class="card-img"
+            (error)="handleImageError($event)"
+          />
+          <div class="card-content">
+            <h3 class="card-title">
+              {{ (item.Title || 'Untitled') | slice:0:25 }}
+              {{ (item.Title || '').length > 25 ? '…' : '' }}
+            </h3>
+            <div class="card-details">
+              <span *ngIf="item.Year">{{ item.Year }}</span>
+              <span *ngIf="(item.Type || item.media_type)?.toLowerCase() === 'movie'" class="card-type">
+                Movie
+              </span>
+              <span *ngIf="((item.Type || item.media_type)?.toLowerCase() === 'series')"
+                    class="card-type">
+                TV Show
+              </span>
+            </div>
+          </div>
+          <div class="card-overlay">
+            {{ (item.Type || item.media_type)?.toLowerCase() === 'movie' ? 'View Movie' : 'View Show' }}
+          </div>
+        </div>
+      </div>
+
+      <ng-template #noResults>
+        <div class="no-results">No results found.</div>
+      </ng-template>
+
+      <div class="pagination" *ngIf="totalPages > 1">
+        <button (click)="handleFirstPage()" [disabled]="currentPage===1">&laquo;</button>
+        <button (click)="handlePrevPage()"  [disabled]="currentPage===1">&lsaquo;</button>
+        <span class="current-page">{{ currentPage }}</span>
+        <button (click)="handleNextPage()"  [disabled]="currentPage===totalPages">&rsaquo;</button>
+        <button (click)="handleLastPage()"  [disabled]="currentPage===totalPages">&raquo;</button>
+      </div>
+    </ng-container>
+  </main>
+</div>

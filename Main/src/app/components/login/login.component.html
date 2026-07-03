@@ -1,0 +1,47 @@
+<div class="login-container">
+    <div class="login-box">
+      <div class="login-header">
+        <fa-icon [icon]="faFilm" class="login-icon"></fa-icon>
+        <h1 class="login-title">Mediaverse</h1>
+      </div>
+  
+      <form #loginForm="ngForm" (ngSubmit)="handleLogin(loginForm)">
+        <label class="login-label" for="email">Email</label>
+        <input
+          type="email"
+          id="email"
+          name="email" class="login-input"
+          [(ngModel)]="email"
+          required
+          email #emailInput="ngModel" />
+        <div *ngIf="emailInput.invalid && (emailInput.dirty || emailInput.touched)" class="error-message">
+           <span *ngIf="emailInput.errors?.['required']">Email is required.</span>
+           <span *ngIf="emailInput.errors?.['email']">Please enter a valid email.</span>
+        </div>
+  
+  
+        <label class="login-label" for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password" class="login-input"
+          [(ngModel)]="password"
+          required
+          #passwordInput="ngModel" />
+         <div *ngIf="passwordInput.invalid && (passwordInput.dirty || passwordInput.touched)" class="error-message">
+            <span *ngIf="passwordInput.errors?.['required']">Password is required.</span>
+         </div>
+  
+  
+        <button type="submit" class="login-button" [disabled]="!loginForm.form.valid || loading">
+          {{ loading ? 'Signing in...' : 'Sign in' }}
+        </button>
+      </form>
+  
+      <div class="new-to-mediaverse">
+        <p>New to Mediaverse?</p>
+        <a routerLink="/register" class="create-account-link"> Create your Mediaverse Account
+        </a>
+      </div>
+    </div>
+    </div>

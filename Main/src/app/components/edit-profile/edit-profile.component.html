@@ -1,0 +1,57 @@
+<div class="edit-profile-container">
+    <h1 class="edit-profile-title">Edit Profile</h1>
+    <form class="edit-profile-form" (ngSubmit)="handleSave()">
+      <div class="profile-image-section">
+        <div class="profile-image-preview">
+          <img
+            *ngIf="previewImage; else placeholder"
+            [src]="previewImage"
+            alt="Profile Preview"
+          />
+          <ng-template #placeholder>
+            <div
+              class="profile-image-placeholder"
+              [ngStyle]="{
+                'background-image': 'url(' + defaultAvatar + ')'
+              }"
+            ></div>
+          </ng-template>
+        </div>
+        <input
+          type="file"
+          accept="image/*"
+          id="profileImageInput"
+          class="profile-image-input"
+          (change)="handleImageChange($event)"
+        />
+        <label for="profileImageInput" class="upload-button">
+          Upload Image
+        </label>
+      </div>
+  
+      <div class="form-group">
+        <label for="username">Username</label>
+        <input
+          type="text"
+          id="username"
+          class="edit-input"
+          [(ngModel)]="username"
+          name="username"
+          required
+        />
+      </div>
+  
+      <div class="form-group">
+        <label for="bio">Bio</label>
+        <textarea
+          id="bio"
+          class="edit-textarea"
+          [(ngModel)]="bio"
+          name="bio"
+        ></textarea>
+      </div>
+  
+      <button type="submit" class="save-button">Save</button>
+    </form>
+  </div>
+  

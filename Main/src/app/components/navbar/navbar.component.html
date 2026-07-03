@@ -1,0 +1,131 @@
+<header class="header" [class.scrolled]="isScrolled">
+    <div class="header-left">
+      <div class="logo">
+        <fa-icon [icon]="faFilm" class="login-icon"></fa-icon>
+        <a routerLink="/" class="login-title" style="text-decoration: none; color: inherit;">
+          Mediaverse
+        </a>
+      </div>
+      <div class="nav-links"> <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+          Home
+        </a>
+        <a routerLink="/movies" routerLinkActive="active" class="nav-link">
+          Movies
+        </a>
+        <a routerLink="/tvshows" routerLinkActive="active" class="nav-link">
+          TV Shows
+        </a>
+      </div>
+    </div>
+  
+    <div class="header-right">
+      <a #searchIcon href="#" class="nav-link icon-button" (click)="toggleSearchPanel($event)">
+        <fa-icon [icon]="faSearch"></fa-icon>
+      </a>
+  
+      <a routerLink="/watchlist" class="nav-link icon-button watchlist-link" (click)="verifyToken($event)">
+        <fa-icon [icon]="faBookmark" class="watchlist-icon"></fa-icon>
+        <span class="watchlist-text">Watchlist</span>
+      </a>
+  
+      <a routerLink="/notifications" class="nav-link icon-button bell-link" (click)="verifyToken($event)">
+        <fa-icon [icon]="faBell" class="bell-icon"></fa-icon>
+      </a>
+  
+      <div class="dropdown user-dropdown" style="width: 40px; height: 40px;">
+        <div class="user-profile">
+           <app-user-icon [width]="40" [height]="40"></app-user-icon> </div>
+  
+        <div class="dropdown-content">
+          <ng-container *ngIf="loggedInUser; else loggedOutMenu">
+            <a class="dropdown-item" routerLink="/profile" (click)="verifyToken($event)">
+              Your Profile
+            </a>
+            <a class="dropdown-item" routerLink="/add-media" (click)="verifyToken($event)">
+              Add Movie / TV Show
+            </a>
+            <a routerLink="/watch-history"
+              class="nav-link icon-button"
+              (click)="verifyToken($event)">
+              <!-- <fa-icon [icon]="faHistory"></fa-icon> -->
+              <span class="history-text">History</span>
+            </a>
+            <a class="dropdown-item" routerLink="/preferred" (click)="verifyToken($event)">
+              Preferred List
+            </a>
+            <a class="dropdown-item" routerLink="/account-settings" (click)="verifyToken($event)">
+              Account Settings
+            </a>
+            <button class="dropdown-item logout-btn" (click)="logout()">
+              Log out
+            </button>
+          </ng-container>
+  
+          <ng-template #loggedOutMenu>
+            <a class="dropdown-item" routerLink="/login">
+              Login
+            </a>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  
+    <div #searchPanel *ngIf="showSearchPanel" class="search-panel">
+      <div class="search-bar">
+        <fa-icon [icon]="faSearch" class="search-icon"></fa-icon>
+        <input
+          type="text"
+          placeholder="Search..."
+          class="search-input"
+          [(ngModel)]="searchTerm"
+          (keyup.enter)="handleSearchSubmit()"
+        />
+      </div>
+  
+      <div class="filter-row">
+        <div class="filter">
+          <label>Genre:</label>
+          <select [(ngModel)]="selectedGenre">
+            <option value="All">All</option>
+            <option value="Action">Action</option>
+            <option value="Drama">Drama</option>
+            <option value="Comedy">Comedy</option>
+            </select>
+        </div>
+        <div class="filter">
+          <label>Rating:</label>
+          <select [(ngModel)]="selectedRating">
+             <option value="All">All</option>
+             <option value="G">G</option>
+             <option value="PG">PG</option>
+             <option value="PG-13">PG-13</option>
+             <option value="R">R</option>
+             </select>
+        </div>
+         <div class="filter">
+          <label>Year:</label>
+          <select [(ngModel)]="selectedYear">
+            <option value="All">All</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+            <option value="2023">2023</option>
+             <option value="2022">2022</option>
+             <option value="2021">2021</option>
+            </select>
+        </div>
+        <div class="filter">
+          <label>Language:</label>
+          <select [(ngModel)]="selectedLanguage">
+             <option value="All">All</option>
+             <option value="English">English</option>
+             <option value="Spanish">Spanish</option>
+             <option value="French">French</option>
+             </select>
+        </div>
+      </div>
+  
+      <div class="search-button-row">
+        <button class="search-btn" (click)="handleSearchSubmit()">Search</button>
+      </div>
+    </div>
+  </header>
